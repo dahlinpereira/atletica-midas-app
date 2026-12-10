@@ -1,0 +1,8 @@
+{
+  "name": "Atlética — Midas Athletic Pulse",
+  "description": "Plataforma universitária da Atlética para acompanhar treinos ao vivo, eventos esportivos, modalidades, feed comunitário e rotina de atleta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

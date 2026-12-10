@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atlética — Protótipo Interativo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary": "#516440",
+            "primary-container": "#1b7f56",
+            "on-tertiary-fixed": "#3f0209",
+            "on-primary-container": "#d3ffe3",
+            "on-surface-variant": "#3f4942",
+            "on-secondary-fixed": "#102004",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#ae5557",
+            "secondary-fixed": "#d4eabc",
+            "background": "#f8f9fa",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#7a2d31",
+            "tertiary": "#903d40",
+            "secondary-container": "#d4eabc",
+            "primary": "#006441",
+            "primary-fixed": "#99f5c3",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e7e8e9",
+            "surface": "#f8f9fa",
+            "inverse-primary": "#7dd9a8",
+            "surface-variant": "#e1e3e4",
+            "secondary-fixed-dim": "#b8cda2",
+            "surface-dim": "#d9dadb",
+            "surface-bright": "#f8f9fa",
+            "tertiary-fixed": "#ffdad9",
+            "outline-variant": "#bec9c0",
+            "surface-container-low": "#f3f4f5",
+            "on-error-container": "#93000a",
+            "inverse-on-surface": "#f0f1f2",
+            "on-surface": "#191c1d",
+            "surface-container": "#edeeef",
+            "on-primary-fixed": "#002112",
+            "on-secondary-fixed-variant": "#3a4c2a",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "on-background": "#191c1d",
+            "outline": "#6f7a72",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#576a46",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#005234",
+            "on-tertiary-container": "#fff2f1",
+            "surface-container-highest": "#e1e3e4",
+            "primary-fixed-dim": "#7dd9a8",
+            "surface-tint": "#006c47",
+            "inverse-surface": "#2e3132",
+            "tertiary-fixed-dim": "#ffb3b2",
+            "midas-bg": "#121317",
+            "midas-card": "#1A1B20",
+            "midas-elevated": "#23252C",
+            "midas-amber": "#F59E0B",
+            "midas-amber-dim": "#B45309"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.25rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          fontFamily: {
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "display-lg-mobile": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-lg": ["Inter"]
+          },
+          fontSize: {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+            "display-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body { min-height: max(884px, 100dvh); }
+    .screen-view { display: none; animation: fadeIn 0.18s ease-out; }
+    .screen-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-midas-bg text-on-surface dark:text-slate-100 font-body-md text-body-md antialiased min-h-screen pb-24 md:pb-12 transition-colors duration-200">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface/85 dark:bg-midas-bg/90 backdrop-blur-md shadow-sm dark:shadow-none dark:border-b dark:border-white/10">
+<div class="flex justify-between items-center w-full px-margin h-14 max-w-7xl mx-auto">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Voltar" class="hidden w-10 h-10 rounded-full items-center justify-center text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated active:scale-95 transition-all duration-200" id="header-back-btn" onclick="goBack()" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button aria-label="Calendário" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated active:scale-95 transition-all duration-200" id="header-calendar-btn" onclick="navigateTo('rotina')" type="button">
+<span class="material-symbols-outlined">calendar_month</span>
+</button>
+<span class="text-headline-sm font-headline-sm font-bold tracking-tight text-on-surface dark:text-white" id="header-title">Atlética</span>
+</div>
+<!-- Desktop Navigation Cluster -->
+<nav class="hidden md:flex items-center gap-space-md" id="desktop-nav">
+<button class="nav-btn px-4 py-1.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary-container dark:text-midas-bg text-label-lg font-label-lg transition-all duration-200" data-nav="inicio" onclick="navigateTo('inicio')" type="button">Início</button>
+<button class="nav-btn px-4 py-1.5 rounded-full text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated text-label-lg font-label-lg transition-all duration-200" data-nav="eventos" onclick="navigateTo('eventos')" type="button">Eventos</button>
+<button class="nav-btn px-4 py-1.5 rounded-full text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated text-label-lg font-label-lg transition-all duration-200" data-nav="esportes" onclick="navigateTo('esportes')" type="button">Esportes</button>
+<button class="nav-btn px-4 py-1.5 rounded-full text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated text-label-lg font-label-lg transition-all duration-200" data-nav="feed" onclick="navigateTo('feed')" type="button">Feed</button>
+<button class="nav-btn px-4 py-1.5 rounded-full text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated text-label-lg font-label-lg transition-all duration-200" data-nav="perfil" onclick="navigateTo('perfil')" type="button">Perfil</button>
+</nav>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Notificações" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated active:scale-95 transition-all duration-200" onclick="openNotificationsModal()" type="button">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container dark:bg-midas-amber" id="notif-dot"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin pt-space-md">
+<!-- ==================== TELA 1: INÍCIO ==================== -->
+<div class="screen-view active space-y-space-xl" id="screen-inicio">
+<!-- Saudação Amigável -->
+<section class="flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<img alt="Lucas" class="w-12 h-12 rounded-full object-cover ring-2 ring-surface-container-lowest dark:ring-midas-amber/40 shadow-sm cursor-pointer" onclick="navigateTo('perfil')" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMBwvcT28i475cFbG7T3eMBvVTSa43zEBGqD2-BXS181z4wESQHC-cZxuY7UMNJwRcO8OPsW8lMckD4PFjL7MkXf8FO7g463Ix4ciDXqIRzgSMe-2eIkisGd_ulMjbQQOyP7Xn9Nva4Q8kKALJoqERikEqzWdexUKFK-ALiVrg2TeFeUQQ1sxxCsQXVuVr4PAeBcRL-IN-ZlOR_y09mAjYRuezkz4SAi4nOe84iq0"/>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Bem-vindo de volta</p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface dark:text-white">Olá, Lucas</h1>
+</div>
+</div>
+<button class="hidden sm:flex items-center gap-space-xs bg-surface-container-lowest dark:bg-midas-card px-3 py-1.5 rounded-full shadow-sm border border-outline-variant/30 dark:border-white/10 hover:opacity-90 transition" onclick="navigateTo('eventos')">
+<span class="material-symbols-outlined text-primary dark:text-midas-amber text-[18px]">location_on</span>
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-slate-300">Campus Central</span>
+</button>
+</section>
+<!-- Seção 1: Acontecendo Agora -->
+<section aria-labelledby="section-live">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white" id="section-live">Acontecendo Agora</h2>
+<button class="font-label-sm text-label-sm text-primary dark:text-midas-amber hover:underline" onclick="navigateTo('eventos')" type="button">1 treino ativo →</button>
+</div>
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md shadow-[0_4px_16px_rgba(17,24,39,0.04)] border border-outline-variant/25 dark:border-white/10">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="space-y-space-sm flex-1 cursor-pointer" onclick="openEventDetails('volei-ao-vivo')">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed dark:bg-red-500/20 text-on-tertiary-fixed dark:text-red-300 font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary dark:bg-red-400 animate-pulse"></span>
+                  Ao vivo
+                </span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber font-label-sm text-label-sm">
+                  Aberto a todos
+                </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface dark:text-white">Treino Aberto de Vôlei Misto</h3>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-space-xs text-on-surface-variant dark:text-slate-400 font-body-sm text-body-sm">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                  18:00 - 19:30
+                </span>
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">stadium</span>
+                  Quadra Poliesportiva
+                </span>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-space-md pt-space-sm md:pt-0 border-t md:border-t-0 border-surface-container dark:border-white/10">
+<div class="flex items-center gap-space-sm">
+<div class="flex -space-x-2">
+<img alt="Participante 1" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-lowest dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_5GZJbL2Jfl8OqIf9gg8pSUY-pJRZY5NWRr_GZZIe3B5R0mq5hTmNv3e2G3430IkUF16nsGhgRaU4CBbNsGqSUk6wzS6rd54t298HGlsbN2RaQv79slKzkUs1wJNkgTvLUWUV7rSpjEIKX1oORd27boE76dXgKS8DOX7d8C9n3AFvnxMo_s6GvUmPloGGNSqrhBZ9Df7qb1DZiAUMvlkm2Kw3imtX1US6wXEotFQ"/>
+<img alt="Participante 2" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-lowest dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOaiRfKNRYeVTRdfvWK9CIh9l-DqFMly7du3qqI8XAB_Q5X_zU8owKCpoFRAPeORaMImUUM79SjRecjYmJTPMVW7xRqTu2NrgM_phEbounGz9li7rxZdnvU7yuN5yOLSHTRtEBqqHQyL_QJ6w78fMgDx0DMyKRkgoDm5q04MTUEtyOje7HAnvgMY11PCqz8sxKf0X5kxAPidr39hbj7fLehTaxIs7jqv6crCQUnqs"/>
+<img alt="Participante 3" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-lowest dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClf23dRLJJQxgOcTOZO0KufTBUW54LmDjb0YnGHis56scmHv8qjVfMMS3ultvYPk9WBgnxQHhQjZdUJVmsKw0OsDsnzGnJw39hapSDOsqEtEAdrU60Kt_rQ8-qGb_xx5B__RoSTJrFXET_WHikrCqqQTPpxGd8wkvaZbAOw4WY9FwRV-WlSiZ6mSQW3hxgoY8N1jblZCDGXwBRCsjplFBNfgHfZu7-9DphCs-OuYQ"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-slate-300" id="home-live-count">14 confirmados</span>
+</div>
+<button class="min-h-[44px] px-5 py-2.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all duration-200 shadow-sm" id="home-live-btn" onclick="toggleEventAttendance('volei-ao-vivo')" type="button">
+                Participar
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Seção 2: Próximos Eventos (Carrossel Horizontal) -->
+<section aria-labelledby="section-events">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white" id="section-events">Próximos Eventos</h2>
+<button class="font-label-lg text-label-lg text-primary dark:text-midas-amber hover:underline" onclick="navigateTo('eventos')" type="button">Ver todos</button>
+</div>
+<div class="flex gap-space-md overflow-x-auto no-scrollbar pb-2 -mx-margin px-margin md:mx-0 md:px-0 md:grid md:grid-cols-3" id="home-events-carousel">
+<!-- Populated by JS -->
+</div>
+</section>
+<!-- Grid Inferior -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Seção 3: Atividades em Destaque -->
+<section aria-labelledby="section-activities" class="lg:col-span-6 space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white" id="section-activities">Atividades em Destaque</h2>
+<button class="font-label-lg text-label-lg text-primary dark:text-midas-amber hover:underline" onclick="navigateTo('esportes')" type="button">Explorar</button>
+</div>
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md shadow-[0_4px_16px_rgba(17,24,39,0.04)] border border-outline-variant/25 dark:border-white/10 space-y-space-md">
+<div class="flex items-start gap-space-md cursor-pointer" onclick="openEventDetails('volei-hoje-18h')">
+<div class="w-12 h-14 rounded-lg bg-surface-container-low dark:bg-midas-elevated flex flex-col items-center justify-center shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">HOJE</span>
+<span class="font-headline-sm text-headline-sm text-primary dark:text-midas-amber">18h</span>
+</div>
+<div class="flex-1 space-y-space-xs">
+<h3 class="font-title-md text-title-md text-on-surface dark:text-white">Vamos jogar vôlei hoje às 18h - faltam 4 pessoas</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Quadra 2 • Nível recreativo</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-surface-container dark:border-white/10">
+<div class="flex items-center gap-space-sm">
+<div class="flex -space-x-2">
+<img alt="Atleta 1" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-lowest dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjc5qARYBvxl3PdwoktNRXEsj11odbyyOu56PlT5LNurMm3RJO47WAWyUkb2jItPFJ4ccYDQ0btnwa_jP-Njpz7tW-8P4w4K-OSrLoEIrMqJ_95jNcFiaPk_BRdiz7r0HSWYaC8g5O3b_2kOQckhzAVCbNGB3URPFFQINenaPGgEuFNaT2XjUo78GRHBOqNFy9AEVoDfqVHYaOoZkIGX4dDu43_nztXm5W8OK-730"/>
+<img alt="Atleta 2" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-lowest dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7wLKmuAWz_ECMDQd1yb3fCCko4eU-E3xveZp_qtp1Ub1wwwUJiaVhEZ6HNLGBOlC8Fhzvur3jP4gN6_9X1ZagOTCCzfJ0BzNLw4YwPkPJ56Cs98U9AAmpm35q_1cOpRczSDc-0bquY7MeU9ZCG_mD4mBVYHhxeytg8ltMQS47YlCMxXmZfaDl_JxqX2dXGXcAv91sRjO6P2lsVnjF8HNp5NH-NnBwT_3_5vp6oFQ"/>
+<img alt="Atleta 3" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-lowest dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtbcM8FetY8ZLlykzdyI3DVz85VQjB-FiYGyb1lWj0ZXfWAt11i6vpAOlINlFJmxo3HmYAZrz1zU-0u4X-AHawSmWcwaDFxzLokBIgO6Xi742OFo3nK4gLAzzs1GxEKexY_x8dscrjTP8cfowSYG8-Xe4rzNPhNJbDcnSqrDpT8V24IuM3rFKnXSRqUgkruYHiWDqXhsZZS34ZsMQIfWwVp-CZCbRxZCecImKcI80"/>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant dark:text-slate-300">8/12 vagas</span>
+</div>
+<button class="min-h-[44px] px-4 py-2 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all duration-200" id="home-featured-btn" onclick="toggleEventAttendance('volei-hoje-18h')" type="button">
+                Tenho interesse
+              </button>
+</div>
+</div>
+</section>
+<!-- Seção 4: Feed Resumido -->
+<section aria-labelledby="section-feed" class="lg:col-span-6 space-y-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white" id="section-feed">Feed Resumido</h2>
+<button class="font-label-lg text-label-lg text-primary dark:text-midas-amber hover:underline" onclick="navigateTo('feed')" type="button">Ver feed</button>
+</div>
+<article class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md shadow-[0_4px_16px_rgba(17,24,39,0.04)] border border-outline-variant/25 dark:border-white/10 space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<img alt="Marina" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrMUuRcsKSkwpp24-fdsyWz-lTWEuuEFkMMjMkuzacGGKJT_zortDSKtFqACLjzjigVYFGC3J3tDKQ-C3mgL28Ssbg2Y5dUi_a5iRE4fE0UUrFj786RyrSxlAiclVPdyi1SywMjrhlxbpCtQEbJp2PvRKnQAlfZIqS3KgB72ZT48gTSmUsKIhhObFTzf7msdlmcl5H4ztakhuNCdvxFsFa7PuJAhHvaImhkyYyiBQ"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface dark:text-white">Marina Costa</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">há 2 horas • Basquete Feminino</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber font-label-sm text-label-sm">
+                Vitória 64 - 52
+              </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface dark:text-slate-200">
+              Vitória gigante da nossa equipe hoje no Ginásio! Obrigado a toda a torcida que compareceu e empurrou o time até o último quarto.
+            </p>
+<div class="relative rounded-lg overflow-hidden h-48 w-full">
+<img alt="Jogo universitário de basquete" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk3us3uEtII3BHu7GEl--40dDuN14he0d_i4u_Wzy0i8a-VwEQIjrxsaNWG0ssI629Civ7U1y2Dexv2e4Et-FkZ3xebjBXQ82TC_ppq-L0WPt0CCYsUbnzggdPZoNXyCkE9m9ksCMCuW6hbUJJX5hkEJzpg6-n6pUOkRFrxDJlFfCa_OuVfB0oqpinHwYzUDTKtOrkWlglVY-u4haPbgNlnxkoixTSJRdaoediZE4"/>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md">
+<button class="inline-flex items-center gap-1.5 text-on-surface-variant dark:text-slate-400 hover:text-tertiary dark:hover:text-midas-amber transition-colors duration-200 min-h-[44px]" id="home-feed-like" onclick="togglePostLike('post-1')" type="button">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">42</span>
+</button>
+<button class="inline-flex items-center gap-1.5 text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white transition-colors duration-200 min-h-[44px]" onclick="navigateTo('feed')" type="button">
+<span class="material-symbols-outlined text-[20px]">dynamic_feed</span>
+<span class="font-label-md text-label-md">Ver no Feed</span>
+</button>
+</div>
+<button aria-label="Compartilhar" class="inline-flex items-center justify-center text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white min-h-[44px] min-w-[44px]" onclick="shareLink('https://midas.ifsp.edu.br/feed/basquete-vitoria')" type="button">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</article>
+</section>
+</div>
+</div>
+<!-- ==================== TELA 2: EVENTOS ==================== -->
+<div class="screen-view space-y-space-md" id="screen-eventos">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-white">Eventos da Atlética</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Campeonatos, treinos abertos e integração</p>
+</div>
+</div>
+<!-- Search Input -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-slate-400 text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container-lowest dark:bg-midas-card border border-outline-variant/30 dark:border-white/10 text-body-md text-on-surface dark:text-white placeholder:text-on-surface-variant/70 dark:placeholder:text-slate-500 focus:border-primary dark:focus:border-midas-amber focus:ring-primary dark:focus:ring-midas-amber" id="events-search-input" oninput="renderEventsList()" placeholder="Buscar eventos, esportes ou locais..." type="text"/>
+</div>
+<!-- Weekly Calendar Strip (Seg 12 to Dom 18) -->
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-2 border border-outline-variant/25 dark:border-white/10 grid grid-cols-7 gap-1" id="events-calendar-strip">
+<!-- Populated by JS -->
+</div>
+<!-- Category Filter Pills -->
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+<button class="event-filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md text-label-md" data-filter="todos" onclick="filterEvents('todos')" type="button">Todos</button>
+<button class="event-filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-midas-card text-on-surface-variant dark:text-slate-300 border border-outline-variant/30 dark:border-white/10 font-label-md text-label-md" data-filter="Ao vivo" onclick="filterEvents('Ao vivo')" type="button">Acontecendo agora</button>
+<button class="event-filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-midas-card text-on-surface-variant dark:text-slate-300 border border-outline-variant/30 dark:border-white/10 font-label-md text-label-md" data-filter="Esportivo" onclick="filterEvents('Esportivo')" type="button">Esportivos</button>
+<button class="event-filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-midas-card text-on-surface-variant dark:text-slate-300 border border-outline-variant/30 dark:border-white/10 font-label-md text-label-md" data-filter="Social" onclick="filterEvents('Social')" type="button">Sociais</button>
+<button class="event-filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-midas-card text-on-surface-variant dark:text-slate-300 border border-outline-variant/30 dark:border-white/10 font-label-md text-label-md" data-filter="Acadêmico" onclick="filterEvents('Acadêmico')" type="button">Acadêmicos</button>
+<button class="event-filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-midas-card text-on-surface-variant dark:text-slate-300 border border-outline-variant/30 dark:border-white/10 font-label-md text-label-md" data-filter="Treino" onclick="filterEvents('Treino')" type="button">Treinos Abertos</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md" id="events-list-container">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- ==================== TELA 3: DETALHES DO EVENTO (Secundária) ==================== -->
+<div class="screen-view space-y-space-lg max-w-3xl mx-auto pb-20" id="screen-evento-detalhes">
+<div id="event-detail-content">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- ==================== TELA 4: ESPORTES ==================== -->
+<div class="screen-view space-y-space-lg" id="screen-esportes">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-white">Esportes &amp; Modalidades</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Acompanhe partidas, tabelas e inscreva-se</p>
+</div>
+<!-- Segmented Control -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container dark:bg-midas-card border border-outline-variant/20 dark:border-white/10 w-full sm:w-auto">
+<button class="sport-tab-btn flex-1 sm:flex-none px-5 py-2 rounded-lg bg-surface-container-lowest dark:bg-midas-amber text-on-surface dark:text-midas-bg font-label-lg text-label-lg shadow-sm transition-all" data-sport-tab="partidas" onclick="switchSportsTab('partidas')" type="button">Partidas</button>
+<button class="sport-tab-btn flex-1 sm:flex-none px-5 py-2 rounded-lg text-on-surface-variant dark:text-slate-300 font-label-lg text-label-lg transition-all" data-sport-tab="modalidades" onclick="switchSportsTab('modalidades')" type="button">Modalidades</button>
+<button class="sport-tab-btn flex-1 sm:flex-none px-5 py-2 rounded-lg text-on-surface-variant dark:text-slate-300 font-label-lg text-label-lg transition-all" data-sport-tab="tabelas" onclick="switchSportsTab('tabelas')" type="button">Tabelas</button>
+</div>
+<div id="sports-tab-content">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- ==================== TELA 5: FEED COMUNITÁRIO ==================== -->
+<div class="screen-view space-y-space-lg max-w-2xl mx-auto" id="screen-feed">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-white">Feed Comunitário</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Enquetes, resultados e convites abertos</p>
+</div>
+</div>
+<div class="space-y-space-md" id="feed-list-container">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- ==================== TELA 6: PERFIL ==================== -->
+<div class="screen-view space-y-space-lg max-w-3xl mx-auto" id="screen-perfil">
+<!-- Header do Perfil -->
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-lg shadow-sm border border-outline-variant/25 dark:border-white/10 flex flex-col sm:flex-row items-center sm:items-start gap-space-md">
+<img alt="Lucas" class="w-20 h-20 rounded-full object-cover ring-4 ring-primary-fixed dark:ring-midas-amber/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMBwvcT28i475cFbG7T3eMBvVTSa43zEBGqD2-BXS181z4wESQHC-cZxuY7UMNJwRcO8OPsW8lMckD4PFjL7MkXf8FO7g463Ix4ciDXqIRzgSMe-2eIkisGd_ulMjbQQOyP7Xn9Nva4Q8kKALJoqERikEqzWdexUKFK-ALiVrg2TeFeUQQ1sxxCsQXVuVr4PAeBcRL-IN-ZlOR_y09mAjYRuezkz4SAi4nOe84iq0"/>
+<div class="flex-1 text-center sm:text-left space-y-1.5">
+<div class="flex flex-col sm:flex-row sm:items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-white">Lucas Ferreira</h1>
+<button class="inline-flex items-center justify-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container dark:bg-emerald-500/20 text-on-secondary-container dark:text-emerald-300 font-label-sm text-label-sm cursor-pointer hover:opacity-80 transition" id="verification-badge" onclick="cycleVerification()" type="button">
+              Vínculo Verificado ✓
+            </button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Engenharia de Computação • 5º Semestre</p>
+<div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed/50 dark:bg-midas-amber/20 text-on-primary-fixed dark:text-midas-amber font-label-sm text-label-sm">Atleta Ativo</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-sm text-label-sm">12 treinos no mês</span>
+</div>
+<div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-2">
+<button class="px-4 py-2 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md text-label-md hover:opacity-90 active:scale-95 transition" id="verify-btn" onclick="cycleVerification()" type="button">
+              Solicitar verificação
+            </button>
+<button class="px-4 py-2 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white border border-outline-variant/40 dark:border-white/10 font-label-md text-label-md hover:bg-surface-container transition inline-flex items-center gap-1.5" onclick="navigateTo('rotina')" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+              Minha Rotina e Calendário
+            </button>
+</div>
+</div>
+</div>
+<!-- Alternância de Tema (Claro / Escuro) -->
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md shadow-sm border border-outline-variant/25 dark:border-white/10 flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/40 dark:bg-midas-amber/20 flex items-center justify-center text-primary dark:text-midas-amber">
+<span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface dark:text-white">Tema Escuro (Midas Pulse)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400" id="theme-subtitle">Tema Claro: Atlética Universitária</p>
+</div>
+</div>
+<button aria-checked="false" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-surface-container-highest dark:bg-midas-amber transition-colors duration-200 ease-in-out" id="theme-toggle-btn" onclick="toggleTheme()" role="switch" type="button">
+<span class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0" id="theme-toggle-knob"></span>
+</button>
+</div>
+<!-- Modalidades de Interesse -->
+<section class="space-y-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">Modalidades de Interesse</h2>
+<div class="flex flex-wrap gap-2">
+<span class="px-3.5 py-1.5 rounded-full bg-primary-container/10 dark:bg-midas-amber/20 text-primary dark:text-midas-amber font-label-md text-label-md inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">sports_volleyball</span> Vôlei Misto</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-midas-card border border-outline-variant/30 dark:border-white/10 text-on-surface dark:text-slate-200 font-label-md text-label-md inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">directions_run</span> Corrida</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-midas-card border border-outline-variant/30 dark:border-white/10 text-on-surface dark:text-slate-200 font-label-md text-label-md inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">sports_soccer</span> Futsal</span>
+</div>
+</section>
+<!-- Conquistas de Participação -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">Conquistas de Participação</h2>
+<span class="font-label-md text-label-md text-primary dark:text-midas-amber">420 pts • 3 desbloqueadas</span>
+</div>
+<!-- Progress Bar -->
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 space-y-2">
+<div class="flex justify-between text-label-md">
+<span class="text-on-surface dark:text-white">Nível Prata</span>
+<span class="text-on-surface-variant dark:text-slate-400">84% → 500 pts</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container dark:bg-midas-elevated overflow-hidden">
+<div class="h-full rounded-full bg-primary-container dark:bg-midas-amber" style="width: 84%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-midas-amber text-3xl">emoji_events</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface dark:text-white">10 Treinos</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">Frequência</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-midas-amber text-3xl">sports_volleyball</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface dark:text-white">Vôlei Misto</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">Atleta Ativo</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center gap-3 col-span-2 sm:col-span-1">
+<span class="material-symbols-outlined text-primary dark:text-midas-amber text-3xl">groups</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface dark:text-white">Integração</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-slate-400">3 Eventos</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Atividades Públicas na Rotina -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">Atividades Públicas na Rotina</h2>
+<button class="font-label-md text-primary dark:text-midas-amber hover:underline" onclick="navigateTo('rotina')" type="button">Gerenciar</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center justify-between">
+<div>
+<p class="font-title-md text-on-surface dark:text-white">Vôlei na Quadra Sul</p>
+<p class="font-body-sm text-on-surface-variant dark:text-slate-400">Seg &amp; Qua • 18:00</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber font-label-sm">Pública</span>
+</div>
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center justify-between">
+<div>
+<p class="font-title-md text-on-surface dark:text-white">Corrida Leve no Campus</p>
+<p class="font-body-sm text-on-surface-variant dark:text-slate-400">Sextas • 07:30</p>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber font-label-sm">Pública</span>
+</div>
+</div>
+</section>
+<!-- Transparência & Recompensas -->
+<section class="space-y-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">Transparência &amp; Recompensas</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Transparência -->
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-on-surface dark:text-white flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary dark:text-midas-amber text-[20px]">account_balance</span>
+                Transparência Financeira
+              </span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container dark:bg-emerald-500/20 text-on-secondary-container dark:text-emerald-300 font-label-sm">Saldo positivo</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-body-sm">
+<div class="p-2.5 rounded-lg bg-surface-container-low dark:bg-midas-elevated">
+<p class="text-on-surface-variant dark:text-slate-400 text-xs">Entradas (Mai)</p>
+<p class="font-title-md text-primary dark:text-emerald-400">R$ 2.410</p>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low dark:bg-midas-elevated">
+<p class="text-on-surface-variant dark:text-slate-400 text-xs">Saídas (Mai)</p>
+<p class="font-title-md text-on-surface dark:text-white">R$ 1.850</p>
+</div>
+</div>
+<button class="w-full py-2 rounded-full bg-surface-container-low dark:bg-midas-elevated text-primary dark:text-midas-amber font-label-md hover:opacity-80 transition" onclick="showToast('Relatório mensal de Maio aberto ✓')" type="button">
+              Ver relatório mensal
+            </button>
+</div>
+<!-- Recompensas -->
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-on-surface dark:text-white flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary dark:text-midas-amber text-[20px]">redeem</span>
+                Recompensas
+              </span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/50 dark:bg-midas-amber/20 text-on-primary-fixed dark:text-midas-amber font-label-sm">2 disponíveis</span>
+</div>
+<div class="space-y-2 text-body-sm">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low dark:bg-midas-elevated">
+<span class="font-medium text-on-surface dark:text-white">Desconto na cantina 15%</span>
+<button class="text-label-sm text-primary dark:text-midas-amber font-semibold" onclick="showToast('Cupom CANTINA15 ativado!')" type="button">Resgatar</button>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low dark:bg-midas-elevated">
+<span class="font-medium text-on-surface dark:text-white">Acesso prioritário em treinos</span>
+<button class="text-label-sm text-primary dark:text-midas-amber font-semibold" onclick="showToast('Benefício ativado!')" type="button">Resgatar</button>
+</div>
+<p class="text-xs text-on-surface-variant dark:text-slate-400 pt-1">Histórico: Camiseta Atlética resgatada</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- ==================== TELA 7: MINHA ROTINA E CALENDÁRIO (Secundária) ==================== -->
+<div class="screen-view space-y-space-lg max-w-3xl mx-auto" id="screen-rotina">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-white">Minha Rotina e Calendário</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Organize seus treinos, aulas e eventos</p>
+</div>
+<button class="px-4 py-2.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition inline-flex items-center justify-center gap-1.5 shadow-sm" onclick="openRoutineForm()" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+          Nova Atividade
+        </button>
+</div>
+<!-- Alternador Dia / Semana / Mês -->
+<div class="inline-flex p-1 rounded-xl bg-surface-container dark:bg-midas-card border border-outline-variant/20 dark:border-white/10 w-full sm:w-auto">
+<button class="routine-view-btn flex-1 sm:flex-none px-5 py-2 rounded-lg bg-surface-container-lowest dark:bg-midas-amber text-on-surface dark:text-midas-bg font-label-lg text-label-lg shadow-sm" data-routine-view="dia" onclick="switchRoutineView('dia')" type="button">Dia</button>
+<button class="routine-view-btn flex-1 sm:flex-none px-5 py-2 rounded-lg text-on-surface-variant dark:text-slate-300 font-label-lg text-label-lg" data-routine-view="semana" onclick="switchRoutineView('semana')" type="button">Semana</button>
+<button class="routine-view-btn flex-1 sm:flex-none px-5 py-2 rounded-lg text-on-surface-variant dark:text-slate-300 font-label-lg text-label-lg" data-routine-view="mes" onclick="switchRoutineView('mes')" type="button">Mês</button>
+</div>
+<!-- Weekly Day Selector with Colored Dots -->
+<div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-2 border border-outline-variant/25 dark:border-white/10 grid grid-cols-7 gap-1" id="routine-day-selector">
+<!-- Populated by JS -->
+</div>
+<!-- Alerta de Conflito de Horário -->
+<div class="bg-error-container/70 dark:bg-red-500/15 border border-error/30 dark:border-red-500/30 rounded-xl p-space-md flex items-center justify-between gap-3" id="routine-conflict-alert">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error dark:text-red-400">warning</span>
+<div>
+<p class="font-label-lg text-on-error-container dark:text-red-200">Conflito de horário às 18:00</p>
+<p class="font-body-sm text-on-error-container/80 dark:text-red-300/80">Treino de Vôlei sobrepõe Aula de Algoritmos</p>
+</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-full bg-error dark:bg-red-500 text-on-error font-label-md shrink-0" onclick="openRoutineForm('r2')" type="button">Ajustar</button>
+</div>
+<div class="space-y-space-sm" id="routine-list-container">
+<!-- Populated by JS -->
+</div>
+</div>
+<!-- ==================== TELA 8: CRIAR / EDITAR ATIVIDADE NA ROTINA (Secundária) ==================== -->
+<div class="screen-view space-y-space-lg max-w-xl mx-auto" id="screen-rotina-form">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-white" id="routine-form-title">Nova Atividade</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">Adicione ou edite uma atividade na sua rotina</p>
+</div>
+<form class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-lg border border-outline-variant/25 dark:border-white/10 space-y-space-md" id="routine-form" onsubmit="saveRoutineActivity(event)">
+<input id="act-id" type="hidden"/>
+<div>
+<label class="block font-label-md text-label-md text-on-surface dark:text-slate-200 mb-1" for="act-name">Nome da atividade</label>
+<input class="w-full rounded-lg border-outline-variant/50 dark:border-white/15 bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white focus:border-primary dark:focus:border-midas-amber focus:ring-primary dark:focus:ring-midas-amber" id="act-name" placeholder="Ex: Treino de Vôlei" required="" type="text"/>
+</div>
+<!-- Category Pills -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface dark:text-slate-200 mb-2">Categoria</label>
+<div class="flex flex-wrap gap-2" id="act-category-pills">
+<button class="cat-pill px-3.5 py-1.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md" data-cat="Treino" onclick="selectFormCategory('Treino')" type="button">Treino</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-md" data-cat="Estudo" onclick="selectFormCategory('Estudo')" type="button">Estudo</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-md" data-cat="Compromisso" onclick="selectFormCategory('Compromisso')" type="button">Compromisso</button>
+<button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-md" data-cat="Meta Pessoal" onclick="selectFormCategory('Meta Pessoal')" type="button">Meta Pessoal</button>
+</div>
+<input id="act-category" type="hidden" value="Treino"/>
+</div>
+<!-- Date / Start / End -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div>
+<label class="block font-label-md text-label-md text-on-surface dark:text-slate-200 mb-1" for="act-date">Data</label>
+<input class="w-full rounded-lg border-outline-variant/50 dark:border-white/15 bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white text-body-sm" id="act-date" type="date" value="2025-05-19"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface dark:text-slate-200 mb-1" for="act-start">Início</label>
+<input class="w-full rounded-lg border-outline-variant/50 dark:border-white/15 bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white text-body-sm" id="act-start" required="" type="time" value="18:00"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface dark:text-slate-200 mb-1" for="act-end">Fim</label>
+<input class="w-full rounded-lg border-outline-variant/50 dark:border-white/15 bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white text-body-sm" id="act-end" required="" type="time" value="19:30"/>
+</div>
+</div>
+<!-- Repetir semanalmente + Weekday circles -->
+<div class="space-y-2 pt-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface dark:text-slate-200">Repetir semanalmente</span>
+<input checked="" class="rounded text-primary dark:text-midas-amber focus:ring-primary dark:focus:ring-midas-amber" id="act-repeat" type="checkbox"/>
+</div>
+<div class="flex justify-between gap-1" id="weekday-circles">
+<button class="w-9 h-9 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-sm" onclick="this.classList.toggle('bg-primary-container');this.classList.toggle('text-on-primary')" type="button">D</button>
+<button class="w-9 h-9 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-sm" onclick="this.classList.toggle('bg-primary-container');this.classList.toggle('text-on-primary')" type="button">S</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-sm" onclick="this.classList.toggle('bg-primary-container');this.classList.toggle('text-on-primary')" type="button">T</button>
+<button class="w-9 h-9 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-sm" onclick="this.classList.toggle('bg-primary-container');this.classList.toggle('text-on-primary')" type="button">Q</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-sm" onclick="this.classList.toggle('bg-primary-container');this.classList.toggle('text-on-primary')" type="button">Q</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-sm" onclick="this.classList.toggle('bg-primary-container');this.classList.toggle('text-on-primary')" type="button">S</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-sm" onclick="this.classList.toggle('bg-primary-container');this.classList.toggle('text-on-primary')" type="button">S</button>
+</div>
+</div>
+<!-- Visibility Radio Cards -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface dark:text-slate-200">Visibilidade</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="cursor-pointer rounded-xl border border-primary dark:border-midas-amber bg-primary-fixed/20 dark:bg-midas-amber/10 p-3 flex items-start gap-2">
+<input checked="" class="mt-0.5 text-primary dark:text-midas-amber" name="act-vis-radio" onchange="document.getElementById('act-visibility').value='Pública'" type="radio" value="Pública"/>
+<div>
+<p class="font-label-md text-on-surface dark:text-white">Pública</p>
+<p class="text-xs text-on-surface-variant dark:text-slate-400">Visível no perfil</p>
+</div>
+</label>
+<label class="cursor-pointer rounded-xl border border-outline-variant/40 dark:border-white/10 bg-surface-container-low dark:bg-midas-elevated p-3 flex items-start gap-2">
+<input class="mt-0.5 text-primary dark:text-midas-amber" name="act-vis-radio" onchange="document.getElementById('act-visibility').value='Privada'" type="radio" value="Privada"/>
+<div>
+<p class="font-label-md text-on-surface dark:text-white">Privada</p>
+<p class="text-xs text-on-surface-variant dark:text-slate-400">Só você vê</p>
+</div>
+</label>
+</div>
+<input id="act-visibility" type="hidden" value="Pública"/>
+</div>
+<div class="pt-space-sm flex gap-space-sm">
+<button class="flex-1 min-h-[44px] rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition" type="submit">
+            Salvar na Rotina
+          </button>
+<button class="px-5 min-h-[44px] rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white font-label-lg text-label-lg hover:bg-surface-container transition" onclick="goBack()" type="button">
+            Cancelar
+          </button>
+</div>
+</form>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-space-sm py-space-xs bg-surface/90 dark:bg-midas-card/95 backdrop-blur-md rounded-t-xl shadow-lg dark:border-t dark:border-white/10" id="bottom-nav">
+<button class="bottom-nav-btn flex flex-col items-center justify-center bg-primary-container dark:bg-midas-amber text-on-primary-container dark:text-midas-bg rounded-full px-3 py-1.5 active:scale-95 transition-all duration-200" data-nav="inicio" onclick="navigateTo('inicio')" type="button">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-sm font-label-sm">Início</span>
+</button>
+<button class="bottom-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1.5 rounded-full active:scale-95 transition-all duration-200" data-nav="eventos" onclick="navigateTo('eventos')" type="button">
+<span class="material-symbols-outlined text-[22px]">event</span>
+<span class="text-label-sm font-label-sm">Eventos</span>
+</button>
+<button class="bottom-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1.5 rounded-full active:scale-95 transition-all duration-200" data-nav="esportes" onclick="navigateTo('esportes')" type="button">
+<span class="material-symbols-outlined text-[22px]">sports_soccer</span>
+<span class="text-label-sm font-label-sm">Esportes</span>
+</button>
+<button class="bottom-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1.5 rounded-full active:scale-95 transition-all duration-200" data-nav="feed" onclick="navigateTo('feed')" type="button">
+<span class="material-symbols-outlined text-[22px]">dynamic_feed</span>
+<span class="text-label-sm font-label-sm">Feed</span>
+</button>
+<button class="bottom-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1.5 rounded-full active:scale-95 transition-all duration-200" data-nav="perfil" onclick="navigateTo('perfil')" type="button">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="text-label-sm font-label-sm">Perfil</span>
+</button>
+</nav>
+<!-- Modal de Comentários (Apenas para publicações oficiais de eventos) -->
+<div class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" id="comments-modal">
+<div class="bg-surface-container-lowest dark:bg-midas-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl p-space-lg space-y-space-md shadow-xl border border-outline-variant/20 dark:border-white/10">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">Comentários Oficiais</h3>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container dark:hover:bg-midas-elevated" onclick="closeCommentsModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-space-sm max-h-60 overflow-y-auto" id="comments-list"></div>
+<form class="flex gap-2" onsubmit="addComment(event)">
+<input class="flex-1 rounded-full border-outline-variant/50 dark:border-white/15 bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white px-4 py-2 text-body-sm" id="comment-input" placeholder="Escreva um comentário..." required="" type="text"/>
+<button class="px-4 py-2 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md text-label-md" type="submit">Enviar</button>
+</form>
+</div>
+</div>
+<!-- Modal de Notificações -->
+<div class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-start justify-end p-4" id="notifications-modal">
+<div class="bg-surface-container-lowest dark:bg-midas-card w-full max-w-sm rounded-2xl p-space-md space-y-space-md shadow-xl border border-outline-variant/20 dark:border-white/10 mt-12">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">Notificações</h3>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container dark:hover:bg-midas-elevated" onclick="closeNotificationsModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-2 text-body-sm">
+<div class="p-3 rounded-xl bg-surface-container-low dark:bg-midas-elevated">
+<p class="font-label-md text-on-surface dark:text-white">Treino de Vôlei Misto começou!</p>
+<p class="text-on-surface-variant dark:text-slate-400 text-xs">Quadra Poliesportiva • Agora</p>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low dark:bg-midas-elevated">
+<p class="font-label-md text-on-surface dark:text-white">Copa Intercursos: inscrições abertas</p>
+<p class="text-on-surface-variant dark:text-slate-400 text-xs">Sábado, 24 Mai • 14:00</p>
+</div>
+</div>
+<button class="w-full py-2 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md text-label-md" onclick="markNotificationsRead()" type="button">Marcar todas como lidas</button>
+</div>
+</div>
+<!-- Toast de Compartilhamento / Feedback -->
+<div class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface dark:bg-midas-elevated text-inverse-on-surface dark:text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 max-w-sm w-[90%] border border-white/10" id="toast">
+<span class="material-symbols-outlined text-primary-fixed dark:text-midas-amber">check_circle</span>
+<span class="text-body-sm flex-1" id="toast-msg">Link copiado!</span>
+<button class="hidden text-label-md text-primary-fixed dark:text-midas-amber font-semibold underline" id="toast-action" type="button">Compartilhar</button>
+</div>
+<script>
+    // ==================== ESTADO GLOBAL (LOCAL) ====================
+    const state = {
+      currentScreen: 'inicio',
+      history: ['inicio'],
+      darkMode: false,
+      verificationStep: 2, // 0: Não verificado, 1: Verificação pendente, 2: Vínculo Verificado ✓
+      eventFilter: 'todos',
+      selectedCalDay: 'Seg',
+      selectedRoutineDay: 'Seg',
+      sportsTab: 'partidas',
+      routineView: 'dia',
+      selectedEventId: null,
+      activeCommentPostId: null,
+
+      events: [
+        {
+          id: 'volei-ao-vivo',
+          title: 'Treino Aberto de Vôlei Misto',
+          category: 'Treino',
+          date: 'Hoje • 18:00 - 19:30',
+          location: 'Quadra Poliesportiva',
+          participants: 14,
+          points: 30,
+          joined: false,
+          live: true,
+          image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHR4A1e8YDkjfw8PpVh1DfX_iUnevLpzcrnVEm7DXKJXIscYwWhFlvovnhxsR7bPkHR4ZhwHdwc-5qiMSR5d0DbRXxrlnGBHKVvZhhVyuJEzGbsWUw-Tyz_33DJxVXJ1-ibTk8bn7u3TG7Wx1ARePJlQUlDWZkg2mvYkNL8zhpHxYn8aEJW4njGHA-2zm-X6TGisGXUUji-ZhY381P4v0u95ysPpGNcIju-QQYeR4',
+          description: 'Treino aberto para todos os níveis! Venha se divertir, melhorar seus fundamentos e fazer novas amizades na quadra poliesportiva.'
+        },
+        {
+          id: 'copa-futsal',
+          title: 'Copa Intercursos de Futsal',
+          category: 'Esportivo',
+          date: 'Sáb, 24 Mai • 14:00',
+          location: 'Ginásio Principal',
+          participants: 42,
+          points: 50,
+          joined: false,
+          live: false,
+          image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHR4A1e8YDkjfw8PpVh1DfX_iUnevLpzcrnVEm7DXKJXIscYwWhFlvovnhxsR7bPkHR4ZhwHdwc-5qiMSR5d0DbRXxrlnGBHKVvZhhVyuJEzGbsWUw-Tyz_33DJxVXJ1-ibTk8bn7u3TG7Wx1ARePJlQUlDWZkg2mvYkNL8zhpHxYn8aEJW4njGHA-2zm-X6TGisGXUUji-ZhY381P4v0u95ysPpGNcIju-QQYeR4',
+          description: 'O maior campeonato de futsal do campus! Times dos cursos de Engenharia, ADS, Administração e Biologia disputam o troféu.'
+        },
+        {
+          id: 'churrasco-integracao',
+          title: 'Churrasco de Integração',
+          category: 'Social',
+          date: 'Dom, 25 Mai • 12:30',
+          location: 'Área de Convivência',
+          participants: 68,
+          points: 30,
+          joined: false,
+          live: false,
+          image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDpjTD4jT9Xn4gJ-24VQjjxW18P-LuU1Ndk2pC4BN9KmBnBDUUAvCqeHQ4smSFjQ0INFJ2a9ui8YofC78J8gS7mSgVOyoaFaldVeejiKx5EhwqEzdudiZ2biIlH3EVwvTa2DYBAjv7uDh0AzbPoxsLyUrBS99OvgwXijiM05TPw_GBi3uA0NnUIma9-HCqOs95LvObe_E_vQnDyzsE7ki9H4MP9bGwDxO7GMW57GV4',
+          description: 'Momento de descontração para calouros e veteranos! Música ao vivo, jogos de mesa e churrasco comunitário.'
+        },
+        {
+          id: 'seletiva-tenis',
+          title: 'Seletiva de Tênis de Mesa',
+          category: 'Esportivo',
+          date: 'Ter, 27 Mai • 17:00',
+          location: 'Salão de Jogos',
+          participants: 19,
+          points: 30,
+          joined: false,
+          live: false,
+          image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAO1T7hhFaX8ZV5Lr6trWP4J3kSZpHGCRLnNFNf9rAnXBFIqI8rx_s1bYYq3r5oqLg7ivQD6eDn6bK5JiFnke1n-l7tcOiBeM2CNgaxdN3mXSE-lT0_dpKpMhfbAUL2Vn0Bp4XZuOVN7ZJUjxBgES8s0PIrOTTIRt9mYLRRjmbnLQpUby-sSa4bi3ZnmF3nZX_6VSAzkV6HHNRAHAxcehqNClokI7vS8-57mQCxj48',
+          description: 'Seletiva oficial para definir os representantes da Atlética nos Jogos Universitários Regionais.'
+        },
+        {
+          id: 'volei-hoje-18h',
+          title: 'Vamos jogar vôlei hoje às 18h',
+          category: 'Treino',
+          date: 'Hoje • 18:00',
+          location: 'Quadra 2 • Nível recreativo',
+          participants: 8,
+          points: 30,
+          joined: false,
+          live: false,
+          image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHR4A1e8YDkjfw8PpVh1DfX_iUnevLpzcrnVEm7DXKJXIscYwWhFlvovnhxsR7bPkHR4ZhwHdwc-5qiMSR5d0DbRXxrlnGBHKVvZhhVyuJEzGbsWUw-Tyz_33DJxVXJ1-ibTk8bn7u3TG7Wx1ARePJlQUlDWZkg2mvYkNL8zhpHxYn8aEJW4njGHA-2zm-X6TGisGXUUji-ZhY381P4v0u95ysPpGNcIju-QQYeR4',
+          description: 'Partida recreativa organizada pelos alunos. Faltam apenas 4 pessoas para fechar os dois times!'
+        }
+      ],
+
+      modalities: [
+        { id: 'futsal', name: 'Futsal', icon: 'sports_soccer', level: 'Competitivo & Recreativo', schedule: 'Terças e Quintas • 19:00', interested: false },
+        { id: 'volei', name: 'Vôlei', icon: 'sports_volleyball', level: 'Aberto a todos', schedule: 'Segundas e Quartas • 18:00', interested: true },
+        { id: 'basquete', name: 'Basquete', icon: 'sports_basketball', level: 'Intermediário', schedule: 'Sextas • 17:30', interested: false },
+        { id: 'xadrez', name: 'Xadrez', icon: 'extension', level: 'Todos os níveis', schedule: 'Quartas • 12:30', interested: false },
+        { id: 'esports', name: 'E-Sports', icon: 'sports_esports', level: 'Competitivo', schedule: 'Sábados • 15:00', interested: false },
+        { id: 'atletismo', name: 'Atletismo', icon: 'directions_run', level: 'Aberto a todos', schedule: 'Terças e Sextas • 07:30', interested: false },
+        { id: 'natacao', name: 'Natação', icon: 'pool', level: 'Iniciante & Avançado', schedule: 'Quintas • 16:00', interested: false }
+      ],
+
+      posts: [
+        {
+          id: 'post-enquete',
+          author: 'Atlética Oficial',
+          time: 'há 15 min • Enquete Aberta',
+          badge: 'Enquete',
+          isOfficialEvent: false,
+          text: 'Qual horário vocês preferem para o treino aberto de vôlei?',
+          likes: 24,
+          liked: false,
+          poll: {
+            votedOption: null,
+            options: [
+              { id: 'opt1', label: '18:00 às 19:30', votes: 28 },
+              { id: 'opt2', label: '19:30 às 21:00', votes: 19 },
+              { id: 'opt3', label: 'Sábado às 10:00', votes: 13 }
+            ]
+          }
+        },
+        {
+          id: 'post-oficial-1',
+          author: 'Atlética Oficial',
+          time: 'há 1 hora • Comunicado Oficial',
+          badge: 'Atlética 4 x 2 Engenharia',
+          isOfficialEvent: true,
+          text: 'Vitória gigante na estreia da Copa Intercursos! Obrigado a toda a torcida que lotou o ginásio.',
+          image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBk3us3uEtII3BHu7GEl--40dDuN14he0d_i4u_Wzy0i8a-VwEQIjrxsaNWG0ssI629Civ7U1y2Dexv2e4Et-FkZ3xebjBXQ82TC_ppq-L0WPt0CCYsUbnzggdPZoNXyCkE9m9ksCMCuW6hbUJJX5hkEJzpg6-n6pUOkRFrxDJlFfCa_OuVfB0oqpinHwYzUDTKtOrkWlglVY-u4haPbgNlnxkoixTSJRdaoediZE4',
+          likes: 58,
+          liked: false,
+          comments: [
+            { user: 'Lucas Ferreira', text: 'Engenharia deu trabalho, mas a vitória veio! 🔥' },
+            { user: 'Marina Costa', text: 'Vai ser épico!' }
+          ]
+        },
+        {
+          id: 'post-strava',
+          author: 'Mariana Silva',
+          time: 'há 3 horas • Corrida no Campus',
+          badge: 'Atividade',
+          isOfficialEvent: false,
+          text: 'Treino matinal concluído antes da aula! Quem anima correr na sexta?',
+          runStats: { distance: '5,02 km', time: '26m 14s', pace: '5\'13"/km' },
+          likes: 31,
+          liked: false
+        },
+        {
+          id: 'post-invite',
+          author: 'Lucas Mendes',
+          time: 'há 4 horas • Convite Aberto',
+          badge: 'Xadrez',
+          isOfficialEvent: false,
+          text: 'Vamos jogar xadrez no intervalo às 12h30?',
+          inviteJoined: false,
+          likes: 12,
+          liked: false
+        }
+      ],
+
+      routine: [
+        { id: 'r1', name: 'Aula de Algoritmos', category: 'Estudo', time: '14:00 - 15:40', recurrence: 'Hoje', visibility: 'Privado' },
+        { id: 'r2', name: 'Treino de Vôlei', category: 'Treino', time: '18:00 - 19:30', recurrence: 'Semanal', visibility: 'Público' },
+        { id: 'r3', name: 'Integração Atlética', category: 'Compromisso', time: '19:30 - 21:00', recurrence: 'Mensal', visibility: 'Confirmado' }
+      ]
+    };
+
+    // ==================== NAVEGAÇÃO ====================
+    const screenTitles = {
+      inicio: 'Atlética',
+      eventos: 'Eventos',
+      'evento-detalhes': 'Detalhes do Evento',
+      esportes: 'Esportes',
+      feed: 'Feed',
+      perfil: 'Perfil',
+      rotina: 'Minha Rotina',
+      'rotina-form': 'Atividade'
+    };
+
+    const mainTabs = ['inicio', 'eventos', 'esportes', 'feed', 'perfil'];
+
+    function navigateTo(screenId) {
+      if (state.currentScreen !== screenId) {
+        state.history.push(screenId);
+      }
+      state.currentScreen = screenId;
+
+      document.querySelectorAll('.screen-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`screen-${screenId}`);
+      if (target) target.classList.add('active');
+
+      const backBtn = document.getElementById('header-back-btn');
+      const calBtn = document.getElementById('header-calendar-btn');
+      const isSecondary = !mainTabs.includes(screenId);
+      if (isSecondary) {
+        backBtn.classList.remove('hidden');
+        backBtn.classList.add('flex');
+        calBtn.classList.add('hidden');
+      } else {
+        backBtn.classList.add('hidden');
+        backBtn.classList.remove('flex');
+        calBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('header-title').textContent = screenTitles[screenId] || 'Atlética';
+
+      const activeTab = mainTabs.includes(screenId) ? screenId : (screenId === 'evento-detalhes' ? 'eventos' : 'perfil');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === activeTab;
+        if (isActive) {
+          btn.className = 'nav-btn px-4 py-1.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary-container dark:text-midas-bg text-label-lg font-label-lg transition-all duration-200';
+        } else {
+          btn.className = 'nav-btn px-4 py-1.5 rounded-full text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated text-label-lg font-label-lg transition-all duration-200';
+        }
+      });
+
+      document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === activeTab;
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (isActive) {
+          btn.className = 'bottom-nav-btn flex flex-col items-center justify-center bg-primary-container dark:bg-midas-amber text-on-primary-container dark:text-midas-bg rounded-full px-3 py-1.5 active:scale-95 transition-all duration-200';
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          btn.className = 'bottom-nav-btn flex flex-col items-center justify-center text-on-surface-variant dark:text-slate-400 px-3 py-1.5 rounded-full active:scale-95 transition-all duration-200';
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function goBack() {
+      if (state.history.length > 1) {
+        state.history.pop();
+        const prev = state.history[state.history.length - 1];
+        state.currentScreen = prev;
+        navigateTo(prev);
+        state.history.pop();
+      } else {
+        navigateTo('inicio');
+      }
+    }
+
+    // ==================== TEMA CLARO / ESCURO ====================
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      const html = document.documentElement;
+      const knob = document.getElementById('theme-toggle-knob');
+      const subtitle = document.getElementById('theme-subtitle');
+      const icon = document.getElementById('theme-icon');
+
+      if (state.darkMode) {
+        html.classList.add('dark');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-5');
+        subtitle.textContent = 'Tema Escuro: Midas Athletic Pulse';
+        icon.textContent = 'light_mode';
+      } else {
+        html.classList.remove('dark');
+        knob.classList.remove('translate-x-5');
+        knob.classList.add('translate-x-0');
+        subtitle.textContent = 'Tema Claro: Atlética Universitária';
+        icon.textContent = 'dark_mode';
+      }
+    }
+
+    // ==================== FLUXO A: EVENTOS ====================
+    function toggleEventAttendance(eventId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) return;
+      ev.joined = !ev.joined;
+      ev.participants += ev.joined ? 1 : -1;
+      renderAll();
+      showToast(ev.joined ? 'Presença confirmada ✓' : 'Inscrição cancelada');
+    }
+
+    function openEventDetails(eventId) {
+      state.selectedEventId = eventId;
+      navigateTo('evento-detalhes');
+    }
+
+    function filterEvents(cat) {
+      state.eventFilter = cat;
+      document.querySelectorAll('.event-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.className = 'event-filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md text-label-md';
+        } else {
+          btn.className = 'event-filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-lowest dark:bg-midas-card text-on-surface-variant dark:text-slate-300 border border-outline-variant/30 dark:border-white/10 font-label-md text-label-md';
+        }
+      });
+      renderEventsList();
+    }
+
+    function renderEventsCalendarStrip() {
+      const days = [
+        { d: 'Seg', n: '12', dot: true },
+        { d: 'Ter', n: '13', dot: false },
+        { d: 'Qua', n: '14', dot: true },
+        { d: 'Qui', n: '15', dot: false },
+        { d: 'Sex', n: '16', dot: true },
+        { d: 'Sáb', n: '17', dot: true },
+        { d: 'Dom', n: '18', dot: true }
+      ];
+      const strip = document.getElementById('events-calendar-strip');
+      if (!strip) return;
+      strip.innerHTML = days.map(item => {
+        const active = state.selectedCalDay === item.d;
+        return `
+          <button onclick="state.selectedCalDay='${item.d}';renderEventsCalendarStrip()" class="flex flex-col items-center py-2 rounded-lg transition ${active ? 'bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg' : 'text-on-surface-variant dark:text-slate-300 hover:bg-surface-container dark:hover:bg-midas-elevated'}" type="button">
+            <span class="text-[11px] font-medium">${item.d}</span>
+            <span class="text-sm font-bold">${item.n}</span>
+            <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${item.dot ? (active ? 'bg-white dark:bg-midas-bg' : 'bg-primary dark:bg-midas-amber') : 'opacity-0'}"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderHomeCarousel() {
+      const container = document.getElementById('home-events-carousel');
+      const featured = state.events.slice(1, 4);
+      container.innerHTML = featured.map(ev => `
+        <article class="min-w-[280px] sm:min-w-[300px] md:min-w-0 bg-surface-container-lowest dark:bg-midas-card rounded-xl overflow-hidden shadow-[0_4px_16px_rgba(17,24,39,0.04)] border border-outline-variant/25 dark:border-white/10 flex flex-col">
+          <div class="relative h-40 w-full cursor-pointer" onclick="openEventDetails('${ev.id}')">
+            <img alt="${ev.title}" class="w-full h-full object-cover" src="${ev.image}" />
+            <div class="absolute inset-0 bg-gradient-to-t from-on-surface/60 via-transparent to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/85 dark:bg-midas-bg/85 backdrop-blur-md text-on-surface dark:text-white font-label-sm text-label-sm">
+              ${ev.category}
+            </span>
+          </div>
+          <div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+            <div class="space-y-space-xs cursor-pointer" onclick="openEventDetails('${ev.id}')">
+              <p class="font-label-md text-label-md text-primary dark:text-midas-amber">${ev.date}</p>
+              <h3 class="font-title-md text-title-md text-on-surface dark:text-white">${ev.title}</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400 flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">location_on</span>
+                ${ev.location}
+              </p>
+            </div>
+            <button onclick="toggleEventAttendance('${ev.id}')" class="w-full min-h-[44px] rounded-full ${ev.joined ? 'bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber' : 'bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white border border-outline-variant/40 dark:border-white/10'} font-label-lg text-label-lg active:scale-95 transition-all duration-200" type="button">
+              ${ev.joined ? 'Presença confirmada ✓' : 'Tenho interesse'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      const liveEv = state.events.find(e => e.id === 'volei-ao-vivo');
+      if (liveEv) {
+        document.getElementById('home-live-count').textContent = `${liveEv.participants} confirmados`;
+        const btn = document.getElementById('home-live-btn');
+        btn.textContent = liveEv.joined ? 'Confirmado ✓' : 'Participar';
+        btn.className = liveEv.joined
+          ? 'min-h-[44px] px-5 py-2.5 rounded-full bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber font-label-lg text-label-lg active:scale-95 transition-all duration-200'
+          : 'min-h-[44px] px-5 py-2.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-lg text-label-lg hover:opacity-90 active:scale-95 transition-all duration-200 shadow-sm';
+      }
+
+      const featEv = state.events.find(e => e.id === 'volei-hoje-18h');
+      if (featEv) {
+        const fBtn = document.getElementById('home-featured-btn');
+        fBtn.textContent = featEv.joined ? 'Confirmado ✓' : 'Tenho interesse';
+      }
+    }
+
+    function renderEventsList() {
+      const container = document.getElementById('events-list-container');
+      const q = (document.getElementById('events-search-input')?.value || '').toLowerCase();
+      let list = state.events;
+      if (state.eventFilter === 'Ao vivo') {
+        list = list.filter(e => e.live);
+      } else if (state.eventFilter !== 'todos') {
+        list = list.filter(e => e.category === state.eventFilter);
+      }
+      if (q) {
+        list = list.filter(e => e.title.toLowerCase().includes(q) || e.location.toLowerCase().includes(q));
+      }
+
+      container.innerHTML = list.map(ev => `
+        <article class="bg-surface-container-lowest dark:bg-midas-card rounded-xl overflow-hidden shadow-sm border border-outline-variant/25 dark:border-white/10 flex flex-col">
+          <div class="relative h-40 w-full cursor-pointer" onclick="openEventDetails('${ev.id}')">
+            <img alt="${ev.title}" class="w-full h-full object-cover" src="${ev.image}" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-midas-bg/90 text-on-surface dark:text-white font-label-sm text-label-sm">${ev.category}</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-sm text-label-sm">+${ev.points || 30} pts</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between gap-space-md">
+            <div class="space-y-1 cursor-pointer" onclick="openEventDetails('${ev.id}')">
+              <p class="font-label-md text-label-md text-primary dark:text-midas-amber">${ev.date}</p>
+              <h3 class="font-title-md text-title-md text-on-surface dark:text-white">${ev.title}</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-slate-400">${ev.location} • ${ev.participants} confirmados</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="toggleEventAttendance('${ev.id}')" class="flex-1 min-h-[40px] rounded-full ${ev.joined ? 'bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber' : 'bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg'} font-label-md text-label-md" type="button">
+                ${ev.joined ? 'Presença confirmada ✓' : 'Confirmar presença'}
+              </button>
+              <button onclick="shareLink('https://midas.ifsp.edu.br/evento/${ev.id}')" aria-label="Compartilhar" class="w-10 h-10 rounded-full bg-surface-container-low dark:bg-midas-elevated flex items-center justify-center text-on-surface-variant dark:text-slate-300" type="button">
+                <span class="material-symbols-outlined text-[18px]">share</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderEventDetails() {
+      const ev = state.events.find(e => e.id === state.selectedEventId) || state.events[0];
+      const container = document.getElementById('event-detail-content');
+      container.innerHTML = `
+        <div class="bg-surface-container-lowest dark:bg-midas-card rounded-2xl overflow-hidden shadow-sm border border-outline-variant/25 dark:border-white/10">
+          <!-- Full-bleed Hero Image -->
+          <div class="relative h-56 sm:h-72 w-full">
+            <img alt="${ev.title}" class="w-full h-full object-cover" src="${ev.image}" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+            <div class="absolute top-4 left-4 right-4 flex justify-between items-center">
+              <button onclick="goBack()" class="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md text-white flex items-center justify-center" type="button">
+                <span class="material-symbols-outlined">arrow_back</span>
+              </button>
+              <button onclick="shareLink('https://midas.ifsp.edu.br/evento/${ev.id}')" class="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md text-white flex items-center justify-center" type="button">
+                <span class="material-symbols-outlined">share</span>
+              </button>
+            </div>
+            <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md">${ev.category}</span>
+          </div>
+
+          <div class="p-space-lg space-y-space-lg">
+            <div>
+              <h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-white">${ev.title}</h1>
+            </div>
+
+            <!-- Date/Time & Location Card -->
+            <div class="p-space-md rounded-xl bg-surface-container-low dark:bg-midas-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <p class="font-label-lg text-primary dark:text-midas-amber flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]">calendar_today</span> ${ev.date}
+                </p>
+                <p class="font-body-sm text-on-surface-variant dark:text-slate-300 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px]">location_on</span> ${ev.location}
+                </p>
+              </div>
+              <button onclick="showToast('Abrindo mapa do campus...')" class="px-4 py-2 rounded-full bg-surface-container-lowest dark:bg-midas-card border border-outline-variant/40 dark:border-white/10 font-label-md text-on-surface dark:text-white shrink-0" type="button">
+                Ver no mapa
+              </button>
+            </div>
+
+            <!-- Inline Share Bar -->
+            <div class="flex items-center gap-2">
+              <button onclick="shareLink('https://midas.ifsp.edu.br/evento/${ev.id}')" class="flex-1 py-2.5 rounded-xl bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white font-label-md inline-flex items-center justify-center gap-2" type="button">
+                <span class="material-symbols-outlined text-[18px]">content_copy</span> Copiar link
+              </button>
+              <button onclick="showToast('Compartilhado externamente ✓')" class="px-4 py-2.5 rounded-xl bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white font-label-md inline-flex items-center justify-center gap-2" type="button">
+                <span class="material-symbols-outlined text-[18px]">ios_share</span> Enviar
+              </button>
+            </div>
+
+            <!-- Sobre o evento -->
+            <div class="space-y-1.5">
+              <h2 class="font-headline-sm text-on-surface dark:text-white">Sobre o evento</h2>
+              <p class="font-body-md text-on-surface-variant dark:text-slate-300 leading-relaxed">${ev.description}</p>
+            </div>
+
+            <!-- Programação Vertical Timeline -->
+            <div class="space-y-3">
+              <h2 class="font-headline-sm text-on-surface dark:text-white">Programação</h2>
+              <div class="space-y-3 border-l-2 border-primary/30 dark:border-midas-amber/40 pl-4 ml-2">
+                <div>
+                  <p class="font-label-md text-primary dark:text-midas-amber">09:00</p>
+                  <p class="font-body-md text-on-surface dark:text-white">Credenciamento</p>
+                </div>
+                <div>
+                  <p class="font-label-md text-primary dark:text-midas-amber">10:00</p>
+                  <p class="font-body-md text-on-surface dark:text-white">Fase de Grupos</p>
+                </div>
+                <div>
+                  <p class="font-label-md text-primary dark:text-midas-amber">15:00</p>
+                  <p class="font-body-md text-on-surface dark:text-white">Finais e Premiação</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Participantes -->
+            <div class="space-y-3">
+              <h2 class="font-headline-sm text-on-surface dark:text-white">Participantes (${ev.participants})</h2>
+              <div class="flex items-center gap-3">
+                <div class="flex -space-x-2">
+                  <img alt="P1" class="w-9 h-9 rounded-full object-cover ring-2 ring-white dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_5GZJbL2Jfl8OqIf9gg8pSUY-pJRZY5NWRr_GZZIe3B5R0mq5hTmNv3e2G3430IkUF16nsGhgRaU4CBbNsGqSUk6wzS6rd54t298HGlsbN2RaQv79slKzkUs1wJNkgTvLUWUV7rSpjEIKX1oORd27boE76dXgKS8DOX7d8C9n3AFvnxMo_s6GvUmPloGGNSqrhBZ9Df7qb1DZiAUMvlkm2Kw3imtX1US6wXEotFQ"/>
+                  <img alt="P2" class="w-9 h-9 rounded-full object-cover ring-2 ring-white dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOaiRfKNRYeVTRdfvWK9CIh9l-DqFMly7du3qqI8XAB_Q5X_zU8owKCpoFRAPeORaMImUUM79SjRecjYmJTPMVW7xRqTu2NrgM_phEbounGz9li7rxZdnvU7yuN5yOLSHTRtEBqqHQyL_QJ6w78fMgDx0DMyKRkgoDm5q04MTUEtyOje7HAnvgMY11PCqz8sxKf0X5kxAPidr39hbj7fLehTaxIs7jqv6crCQUnqs"/>
+                  <img alt="P3" class="w-9 h-9 rounded-full object-cover ring-2 ring-white dark:ring-midas-card" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClf23dRLJJQxgOcTOZO0KufTBUW54LmDjb0YnGHis56scmHv8qjVfMMS3ultvYPk9WBgnxQHhQjZdUJVmsKw0OsDsnzGnJw39hapSDOsqEtEAdrU60Kt_rQ8-qGb_xx5B__RoSTJrFXET_WHikrCqqQTPpxGd8wkvaZbAOw4WY9FwRV-WlSiZ6mSQW3hxgoY8N1jblZCDGXwBRCsjplFBNfgHfZu7-9DphCs-OuYQ"/>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-surface-container dark:bg-midas-elevated font-label-md text-on-surface dark:text-white">+38</span>
+              </div>
+              <div class="p-3 rounded-xl bg-secondary-container/50 dark:bg-midas-amber/15 text-on-secondary-container dark:text-midas-amber font-body-sm">
+                Vai sozinho(a)? Sem problemas! A maioria vai para conhecer gente nova.
+              </div>
+            </div>
+
+            <!-- +50 pts Banner -->
+            <div class="p-3.5 rounded-xl bg-primary-fixed/40 dark:bg-midas-amber/20 flex items-center gap-3 text-on-primary-fixed dark:text-midas-amber">
+              <span class="material-symbols-outlined">stars</span>
+              <span class="font-label-lg">+50 pts de participação ao confirmar presença</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Bottom Bar -->
+        <div class="fixed bottom-16 md:bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 dark:bg-midas-card/95 backdrop-blur-md border-t border-outline-variant/25 dark:border-white/10 p-3 px-margin">
+          <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs text-on-surface-variant dark:text-slate-400">Valor</p>
+              <p class="font-title-md text-on-surface dark:text-white">Inscrição gratuita</p>
+            </div>
+            <button onclick="toggleEventAttendance('${ev.id}')" class="px-6 min-h-[44px] rounded-full ${ev.joined ? 'bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber' : 'bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg'} font-label-lg active:scale-95 transition" type="button">
+              ${ev.joined ? 'Presença confirmada ✓' : 'Confirmar presença'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== FLUXO B: ESPORTES ====================
+    function switchSportsTab(tab) {
+      state.sportsTab = tab;
+      document.querySelectorAll('.sport-tab-btn').forEach(btn => {
+        if (btn.dataset.sportTab === tab) {
+          btn.className = 'sport-tab-btn flex-1 sm:flex-none px-5 py-2 rounded-lg bg-surface-container-lowest dark:bg-midas-amber text-on-surface dark:text-midas-bg font-label-lg text-label-lg shadow-sm transition-all';
+        } else {
+          btn.className = 'sport-tab-btn flex-1 sm:flex-none px-5 py-2 rounded-lg text-on-surface-variant dark:text-slate-300 font-label-lg text-label-lg transition-all';
+        }
+      });
+      renderSportsTab();
+    }
+
+    function toggleModalityInterest(id) {
+      const mod = state.modalities.find(m => m.id === id);
+      if (!mod) return;
+      mod.interested = !mod.interested;
+      renderSportsTab();
+      showToast(mod.interested ? 'Interesse registrado ✓' : 'Interesse removido');
+    }
+
+    function renderSportsTab() {
+      const container = document.getElementById('sports-tab-content');
+      if (state.sportsTab === 'partidas') {
+        container.innerHTML = `
+          <div class="space-y-space-lg">
+            <!-- Desafio Coletivo Banner -->
+            <div class="bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg rounded-xl p-space-md flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label-sm uppercase tracking-wider opacity-90">Desafio Coletivo</p>
+                <h3 class="font-title-md">Participe de 2 treinos esta semana</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/20 dark:bg-black/20 font-label-md shrink-0">+40 pts de participação</span>
+            </div>
+
+            <!-- Próximas Partidas & Resultados -->
+            <div class="space-y-space-sm">
+              <h2 class="font-headline-sm text-on-surface dark:text-white">Próximas Partidas &amp; Resultados</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                <div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 space-y-3">
+                  <div class="flex justify-between items-center">
+                    <span class="font-label-sm text-on-surface-variant dark:text-slate-400">FINALIZADO</span>
+                    <button onclick="showToast('Súmula da partida aberta ✓')" class="text-label-md text-primary dark:text-midas-amber font-semibold hover:underline" type="button">Súmula</button>
+                  </div>
+                  <h3 class="font-title-md text-on-surface dark:text-white">Engenharia 3 x 2 Computação</h3>
+                  <p class="font-body-sm text-on-surface-variant dark:text-slate-400">Futsal • Ginásio Principal</p>
+                </div>
+                <div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 space-y-3">
+                  <div class="flex justify-between items-center">
+                    <span class="font-label-sm text-primary dark:text-midas-amber">HOJE • 19:30</span>
+                    <button onclick="showToast('Presença confirmada na torcida ✓')" class="px-3 py-1 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-sm" type="button">Confirmar</button>
+                  </div>
+                  <h3 class="font-title-md text-on-surface dark:text-white">Atlética vs Medicina</h3>
+                  <p class="font-body-sm text-on-surface-variant dark:text-slate-400">Basquete • Ginásio Principal</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Treinos e Atividades Abertas -->
+            <div class="space-y-space-sm">
+              <h2 class="font-headline-sm text-on-surface dark:text-white">Treinos e Atividades Abertas</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+                <div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center justify-between">
+                  <div>
+                    <h3 class="font-title-md text-on-surface dark:text-white">Rachão de Basquete</h3>
+                    <p class="font-body-sm text-on-surface-variant dark:text-slate-400">Sexta • 17:30 • Quadra 1</p>
+                  </div>
+                  <button onclick="showToast('Vaga garantida no Rachão ✓')" class="px-4 py-2 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface dark:text-white font-label-md" type="button">Participar</button>
+                </div>
+                <div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center justify-between">
+                  <div>
+                    <h3 class="font-title-md text-on-surface dark:text-white">Treino Aberto de Vôlei</h3>
+                    <p class="font-body-sm text-on-surface-variant dark:text-slate-400">Hoje • 18:00 • Quadra Poliesportiva</p>
+                  </div>
+                  <button onclick="openEventDetails('volei-ao-vivo')" class="px-4 py-2 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md" type="button">Ver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.sportsTab === 'modalidades') {
+        container.innerHTML = `
+          <div class="space-y-space-sm">
+            <h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-white">Modalidades Disponíveis</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+              ${state.modalities.map(m => `
+                <div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-primary-fixed/40 dark:bg-midas-amber/20 flex items-center justify-center text-primary dark:text-midas-amber shrink-0">
+                      <span class="material-symbols-outlined">${m.icon}</span>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h3 class="font-title-md text-on-surface dark:text-white">${m.name}</h3>
+                        <span class="px-2 py-0.5 rounded-full bg-surface-container dark:bg-midas-elevated text-[11px] text-on-surface-variant dark:text-slate-300">${m.level}</span>
+                      </div>
+                      <p class="font-body-sm text-on-surface-variant dark:text-slate-400">${m.schedule}</p>
+                    </div>
+                  </div>
+                  <button onclick="toggleModalityInterest('${m.id}')" class="px-4 py-2 rounded-full ${m.interested ? 'bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber' : 'bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg'} font-label-md text-label-md shrink-0 active:scale-95 transition" type="button">
+                    ${m.interested ? 'Interesse registrado ✓' : 'Tenho interesse'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl overflow-hidden border border-outline-variant/25 dark:border-white/10">
+            <table class="w-full text-left text-body-sm">
+              <thead class="bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-md">
+                <tr><th class="p-3">Curso</th><th class="p-3">J</th><th class="p-3">V</th><th class="p-3">Pts</th></tr>
+              </thead>
+              <tbody class="divide-y divide-surface-container dark:divide-white/10 text-on-surface dark:text-slate-200">
+                <tr><td class="p-3 font-medium">1. Engenharia</td><td class="p-3">3</td><td class="p-3">3</td><td class="p-3 font-bold text-primary dark:text-midas-amber">9</td></tr>
+                <tr><td class="p-3 font-medium">2. ADS</td><td class="p-3">3</td><td class="p-3">2</td><td class="p-3 font-bold">6</td></tr>
+                <tr><td class="p-3 font-medium">3. Administração</td><td class="p-3">3</td><td class="p-3">1</td><td class="p-3 font-bold">3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    // ==================== FLUXO C: FEED COMUNITÁRIO ====================
+    function togglePostLike(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderFeed();
+      renderHomeCarousel();
+    }
+
+    function toggleInviteJoin(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.inviteJoined = !post.inviteJoined;
+      renderFeed();
+      showToast(post.inviteJoined ? 'Participação confirmada ✓' : 'Participação removida');
+    }
+
+    function votePoll(postId, optionId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post || !post.poll) return;
+      if (post.poll.votedOption) {
+        const prev = post.poll.options.find(o => o.id === post.poll.votedOption);
+        if (prev) prev.votes--;
+      }
+      post.poll.votedOption = optionId;
+      const opt = post.poll.options.find(o => o.id === optionId);
+      if (opt) opt.votes++;
+      renderFeed();
+      showToast('Voto registrado!');
+    }
+
+    function openCommentsModal(postId) {
+      state.activeCommentPostId = postId;
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const list = document.getElementById('comments-list');
+      list.innerHTML = post.comments.map(c => `
+        <div class="p-2.5 rounded-lg bg-surface-container-low dark:bg-midas-elevated">
+          <p class="font-label-md text-on-surface dark:text-white">${c.user}</p>
+          <p class="text-body-sm text-on-surface-variant dark:text-slate-300">${c.text}</p>
+        </div>
+      `).join('');
+      document.getElementById('comments-modal').classList.remove('hidden');
+    }
+
+    function closeCommentsModal() {
+      document.getElementById('comments-modal').classList.add('hidden');
+    }
+
+    function addComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('comment-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const post = state.posts.find(p => p.id === state.activeCommentPostId);
+      if (post) {
+        post.comments.push({ user: 'Lucas Ferreira', text });
+        input.value = '';
+        openCommentsModal(post.id);
+        renderFeed();
+      }
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feed-list-container');
+      container.innerHTML = state.posts.map(p => {
+        let pollHtml = '';
+        if (p.poll) {
+          const total = p.poll.options.reduce((acc, o) => acc + o.votes, 0);
+          pollHtml = `<div class="space-y-2 pt-2">${p.poll.options.map(o => {
+            const pct = total > 0 ? Math.round((o.votes / total) * 100) : 0;
+            const selected = p.poll.votedOption === o.id;
+            return `
+              <button onclick="votePoll('${p.id}', '${o.id}')" class="w-full text-left relative overflow-hidden rounded-lg border ${selected ? 'border-primary dark:border-midas-amber' : 'border-outline-variant/40 dark:border-white/10'} p-2.5" type="button">
+                <div class="absolute inset-y-0 left-0 bg-primary-fixed/40 dark:bg-midas-amber/20 transition-all duration-300" style="width: ${pct}%"></div>
+                <div class="relative flex justify-between font-label-md text-on-surface dark:text-white">
+                  <span>${o.label} ${selected ? '✓' : ''}</span>
+                  <span>${pct}%</span>
+                </div>
+              </button>
+            `;
+          }).join('')}</div>`;
+        }
+
+        let runHtml = '';
+        if (p.runStats) {
+          runHtml = `
+            <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-surface-container-low dark:bg-midas-elevated text-center">
+              <div><p class="text-[11px] text-on-surface-variant dark:text-slate-400">Distância</p><p class="font-title-md text-on-surface dark:text-white">${p.runStats.distance}</p></div>
+              <div><p class="text-[11px] text-on-surface-variant dark:text-slate-400">Tempo</p><p class="font-title-md text-on-surface dark:text-white">${p.runStats.time}</p></div>
+              <div><p class="text-[11px] text-on-surface-variant dark:text-slate-400">Ritmo</p><p class="font-title-md text-primary dark:text-midas-amber">${p.runStats.pace}</p></div>
+            </div>
+          `;
+        }
+
+        let inviteHtml = '';
+        if (p.id === 'post-invite') {
+          inviteHtml = `
+            <div class="pt-1">
+              <button onclick="toggleInviteJoin('${p.id}')" class="px-4 py-2 rounded-full ${p.inviteJoined ? 'bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber' : 'bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg'} font-label-md" type="button">
+                ${p.inviteJoined ? 'Confirmado ✓' : 'Participar'}
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md shadow-sm border border-outline-variant/25 dark:border-white/10 space-y-space-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="font-label-lg text-on-surface dark:text-white">${p.author}</p>
+                <p class="font-label-sm text-on-surface-variant dark:text-slate-400">${p.time}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container dark:bg-midas-amber/20 text-on-secondary-container dark:text-midas-amber font-label-sm">${p.badge}</span>
+            </div>
+            <p class="font-body-md text-on-surface dark:text-slate-200">${p.text}</p>
+            ${p.image ? `<img alt="Post" class="w-full h-48 object-cover rounded-lg" src="${p.image}" />` : ''}
+            ${pollHtml}
+            ${runHtml}
+            ${inviteHtml}
+            <div class="flex items-center justify-between pt-2 border-t border-surface-container dark:border-white/10">
+              <div class="flex items-center gap-4">
+                <button onclick="togglePostLike('${p.id}')" class="inline-flex items-center gap-1.5 ${p.liked ? 'text-tertiary dark:text-midas-amber' : 'text-on-surface-variant dark:text-slate-400'} min-h-[40px]" type="button">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' ${p.liked ? 1 : 0};">favorite</span>
+                  <span class="font-label-md">${p.likes}</span>
+                </button>
+                ${p.isOfficialEvent ? `
+                  <button onclick="openCommentsModal('${p.id}')" class="inline-flex items-center gap-1.5 text-on-surface-variant dark:text-slate-400 hover:text-on-surface dark:hover:text-white min-h-[40px]" type="button">
+                    <span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+                    <span class="font-label-md">Comentar (${p.comments.length})</span>
+                  </button>
+                ` : ''}
+              </div>
+              <button onclick="shareLink('https://midas.ifsp.edu.br/feed/${p.id}')" class="text-on-surface-variant dark:text-slate-400 min-h-[40px] min-w-[40px] flex items-center justify-center" type="button">
+                <span class="material-symbols-outlined text-[20px]">share</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== FLUXO D: ROTINA E CALENDÁRIO ====================
+    function switchRoutineView(view) {
+      state.routineView = view;
+      document.querySelectorAll('.routine-view-btn').forEach(btn => {
+        if (btn.dataset.routineView === view) {
+          btn.className = 'routine-view-btn flex-1 sm:flex-none px-5 py-2 rounded-lg bg-surface-container-lowest dark:bg-midas-amber text-on-surface dark:text-midas-bg font-label-lg text-label-lg shadow-sm';
+        } else {
+          btn.className = 'routine-view-btn flex-1 sm:flex-none px-5 py-2 rounded-lg text-on-surface-variant dark:text-slate-300 font-label-lg text-label-lg';
+        }
+      });
+      renderRoutineList();
+    }
+
+    function renderRoutineDaySelector() {
+      const days = [
+        { d: 'Seg', n: '12', color: 'bg-primary dark:bg-midas-amber' },
+        { d: 'Ter', n: '13', color: 'bg-blue-500' },
+        { d: 'Qua', n: '14', color: 'bg-primary dark:bg-midas-amber' },
+        { d: 'Qui', n: '15', color: 'bg-transparent' },
+        { d: 'Sex', n: '16', color: 'bg-emerald-500' },
+        { d: 'Sáb', n: '17', color: 'bg-amber-500' },
+        { d: 'Dom', n: '18', color: 'bg-transparent' }
+      ];
+      const el = document.getElementById('routine-day-selector');
+      if (!el) return;
+      el.innerHTML = days.map(item => {
+        const active = state.selectedRoutineDay === item.d;
+        return `
+          <button onclick="state.selectedRoutineDay='${item.d}';renderRoutineDaySelector()" class="flex flex-col items-center py-2 rounded-lg transition ${active ? 'bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg' : 'text-on-surface-variant dark:text-slate-300'}" type="button">
+            <span class="text-[11px] font-medium">${item.d}</span>
+            <span class="text-sm font-bold">${item.n}</span>
+            <span class="w-1.5 h-1.5 rounded-full mt-0.5 ${active ? 'bg-white dark:bg-midas-bg' : item.color}"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectFormCategory(cat) {
+      document.getElementById('act-category').value = cat;
+      document.querySelectorAll('#act-category-pills .cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full bg-primary-container dark:bg-midas-amber text-on-primary dark:text-midas-bg font-label-md';
+        } else {
+          btn.className = 'cat-pill px-3.5 py-1.5 rounded-full bg-surface-container-low dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-md';
+        }
+      });
+    }
+
+    function openRoutineForm(actId = null) {
+      const formTitle = document.getElementById('routine-form-title');
+      if (actId) {
+        const act = state.routine.find(r => r.id === actId);
+        if (act) {
+          formTitle.textContent = 'Editar Atividade';
+          document.getElementById('act-id').value = act.id;
+          document.getElementById('act-name').value = act.name;
+          selectFormCategory(act.category);
+          const parts = act.time.split(' - ');
+          if (parts.length === 2) {
+            document.getElementById('act-start').value = parts[0];
+            document.getElementById('act-end').value = parts[1];
+          }
+          document.getElementById('act-visibility').value = act.visibility;
+        }
+      } else {
+        formTitle.textContent = 'Nova Atividade';
+        document.getElementById('routine-form').reset();
+        document.getElementById('act-id').value = '';
+        selectFormCategory('Treino');
+      }
+      navigateTo('rotina-form');
+    }
+
+    function saveRoutineActivity(e) {
+      e.preventDefault();
+      const id = document.getElementById('act-id').value;
+      const start = document.getElementById('act-start').value;
+      const end = document.getElementById('act-end').value;
+      const item = {
+        id: id || 'r-' + Date.now(),
+        name: document.getElementById('act-name').value,
+        category: document.getElementById('act-category').value,
+        time: `${start} - ${end}`,
+        recurrence: document.getElementById('act-repeat').checked ? 'Semanal' : 'Hoje',
+        visibility: document.getElementById('act-visibility').value
+      };
+      if (id) {
+        const idx = state.routine.findIndex(r => r.id === id);
+        if (idx !== -1) state.routine[idx] = item;
+      } else {
+        state.routine.unshift(item);
+      }
+      showToast('Atividade salva na rotina ✓');
+      goBack();
+    }
+
+    function deleteRoutineActivity(id) {
+      state.routine = state.routine.filter(r => r.id !== id);
+      renderRoutineList();
+      showToast('Atividade removida');
+    }
+
+    function renderRoutineList() {
+      const container = document.getElementById('routine-list-container');
+      const filtered = state.routineView === 'dia'
+        ? state.routine.filter(r => r.recurrence === 'Hoje' || r.recurrence === 'Semanal' || r.recurrence === 'Mensal')
+        : state.routine;
+
+      container.innerHTML = filtered.map(r => `
+        <div class="bg-surface-container-lowest dark:bg-midas-card rounded-xl p-space-md border border-outline-variant/25 dark:border-white/10 flex items-center justify-between gap-4">
+          <div class="cursor-pointer flex-1" onclick="openRoutineForm('${r.id}')">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-primary-fixed/50 dark:bg-midas-amber/20 text-on-primary-fixed dark:text-midas-amber font-label-sm">${r.category}</span>
+              <span class="font-label-sm text-on-surface-variant dark:text-slate-400">${r.visibility}</span>
+            </div>
+            <h3 class="font-title-md text-on-surface dark:text-white mt-1">${r.name}</h3>
+            <p class="font-body-sm text-on-surface-variant dark:text-slate-400">${r.time}</p>
+          </div>
+          <div class="flex items-center gap-1">
+            <button onclick="openRoutineForm('${r.id}')" aria-label="Editar" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container dark:hover:bg-midas-elevated text-on-surface-variant dark:text-slate-300" type="button">
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+            </button>
+            <button onclick="deleteRoutineActivity('${r.id}')" aria-label="Excluir" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-error-container text-error" type="button">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== FLUXO E: VERIFICAÇÃO DE PERFIL ====================
+    function cycleVerification() {
+      state.verificationStep = (state.verificationStep + 1) % 3;
+      const badge = document.getElementById('verification-badge');
+      if (state.verificationStep === 0) {
+        badge.textContent = 'Não verificado';
+        badge.className = 'inline-flex items-center justify-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container dark:bg-midas-elevated text-on-surface-variant dark:text-slate-300 font-label-sm text-label-sm cursor-pointer';
+      } else if (state.verificationStep === 1) {
+        badge.textContent = 'Verificação pendente';
+        badge.className = 'inline-flex items-center justify-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed dark:bg-amber-500/20 text-on-tertiary-fixed dark:text-amber-300 font-label-sm text-label-sm cursor-pointer';
+      } else {
+        badge.textContent = 'Vínculo Verificado ✓';
+        badge.className = 'inline-flex items-center justify-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-container dark:bg-emerald-500/20 text-on-secondary-container dark:text-emerald-300 font-label-sm text-label-sm cursor-pointer';
+      }
+      showToast(`Status: ${badge.textContent}`);
+    }
+
+    // ==================== FLUXO F: COMPARTILHAMENTO & NOTIFICAÇÕES ====================
+    let toastTimeout;
+    function showToast(msg, actionText = null, actionCb = null) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      const actionBtn = document.getElementById('toast-action');
+      if (actionText && actionCb) {
+        actionBtn.textContent = actionText;
+        actionBtn.classList.remove('hidden');
+        actionBtn.onclick = actionCb;
+      } else {
+        actionBtn.classList.add('hidden');
+      }
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    function shareLink(url) {
+      showToast(`Link copiado: ${url}`, 'Simular envio', () => {
+        showToast('Compartilhado externamente ✓');
+      });
+    }
+
+    function openNotificationsModal() {
+      document.getElementById('notifications-modal').classList.remove('hidden');
+    }
+    function closeNotificationsModal() {
+      document.getElementById('notifications-modal').classList.add('hidden');
+    }
+    function markNotificationsRead() {
+      document.getElementById('notif-dot').classList.add('hidden');
+      closeNotificationsModal();
+      showToast('Notificações marcadas como lidas');
+    }
+
+    function renderAll() {
+      renderHomeCarousel();
+      renderEventsCalendarStrip();
+      renderEventsList();
+      if (state.currentScreen === 'evento-detalhes') renderEventDetails();
+      renderSportsTab();
+      renderFeed();
+      renderRoutineDaySelector();
+      renderRoutineList();
+    }
+
+    // Inicialização
+    renderAll();
+  </script>
+</body></html>
